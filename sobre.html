@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre - Senac Conecta 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #005596;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link-active {
+            color: #F39200;
+        }
+
+        .nav-link-dashboard {
+            background: #F39200;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .nav-link-dashboard:hover {
+            background: #d47f00;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+            text-decoration: none;
+            color: #374151;
+        }
+
+        .nav-icon:hover {
+            background: #f3f4f6;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #005596 0%, #003d6b 100%);
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Content */
+        .content-section {
+            padding: 80px 0;
+        }
+
+        .content-white {
+            background: white;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-align: center;
+            color: #1a1a1a;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: #6b7280;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-description {
+            font-size: 18px;
+            color: #6b7280;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+        }
+
+        /* Leadership Section */
+        .leadership-section {
+            max-width: 600px;
+            margin: 0 auto 80px;
+        }
+
+        .leader-card {
+            background: white;
+            padding: 48px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            border: 2px solid #F39200;
+            text-align: center;
+        }
+
+        .leader-avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #005596 0%, #F39200 100%);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            font-weight: 900;
+            color: white;
+            border: 4px solid #F39200;
+        }
+
+        .leader-badge {
+            display: inline-block;
+            background: #F39200;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .leader-name {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #005596;
+        }
+
+        .leader-role {
+            font-size: 20px;
+            color: #F39200;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        /* Department Section */
+        .department-section {
+            margin-bottom: 80px;
+        }
+
+        .department-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .department-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #005596;
+            margin-bottom: 8px;
+        }
+
+        .department-subtitle {
+            font-size: 16px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        /* Manager Cards */
+        .managers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .manager-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 2px solid #005596;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .manager-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .manager-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #005596 0%, #003d6b 100%);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 800;
+            color: white;
+            border: 3px solid #005596;
+        }
+
+        .manager-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .manager-role {
+            font-size: 16px;
+            color: #005596;
+            font-weight: 600;
+        }
+
+        /* Team Members Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .team-member {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid #e5e7eb;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            border-color: #F39200;
+        }
+
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F39200 0%, #d47f00 100%);
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+        }
+
+        .team-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #1a1a1a;
+        }
+
+        .team-role {
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #005596 0%, #F39200 100%);
+            border-radius: 16px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 24px;
+        }
+
+        .feature-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .feature-description {
+            font-size: 16px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .footer-logo-img {
+            height: 36px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-logo-text {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #F39200;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 30px;
+            border-top: 1px solid #374151;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-social a:hover {
+            color: #F39200;
+        }
+
+        /* Notification Modal */
+        .notification-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            animation: fadeIn 0.2s;
+        }
+
+        .notification-modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 80px;
+        }
+
+        .notification-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 480px;
+            width: 90%;
+            max-height: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideDown 0.3s;
+        }
+
+        .notification-header {
+            padding: 24px 24px 16px;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .notification-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #f3f4f6;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #374151;
+            transition: background 0.2s;
+        }
+
+        .notification-close:hover {
+            background: #e5e7eb;
+        }
+
+        .notification-list {
+            padding: 16px;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            background: #f9fafb;
+            border-left: 4px solid #005596;
+            transition: background 0.2s;
+        }
+
+        .notification-item:hover {
+            background: #f3f4f6;
+        }
+
+        .notification-item-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .notification-item-text {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .notification-item-time {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .department-title {
+                font-size: 24px;
+            }
+
+            .managers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="https://muvbz.com/wp-content/uploads/2024/08/Senac.png" alt="Senac Logo" class="logo-img">
+                    <span class="logo-text"></span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="login.html" class="nav-link">Login</a>
+                    <a href="comprar.html" class="nav-link">Comprar Ingressos</a>
+                    <a href="criar-evento.html" class="nav-link">Lançar Evento</a>
+                    <a href="sobre.html" class="nav-link nav-link-active">Sobre</a>
+                    <a href="dashboard.html" class="nav-link-dashboard">Dashboard</a>
+                    <button class="nav-icon" onclick="toggleNotifications()" title="Notificações">
+                        <span style="font-size: 20px;">🔔</span>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <a href="perfil.html" class="nav-icon" title="Perfil">
+                        <span style="font-size: 20px;">👤</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Sobre o Senac Conecta 2025</h1>
+            <p class="hero-subtitle">Plataforma completa de gestão e descoberta de eventos profissionais desenvolvida pelo time do Projeto Integrador Senac</p>
+        </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="content-section content-white">
+        <div class="container">
+            <h2 class="section-title">Nossa Missão</h2>
+            <p class="section-description">
+                O Senac Conecta 2025 é uma plataforma inovadora desenvolvida para revolucionar a forma como eventos educacionais e profissionais são gerenciados e descobertos. Conectamos organizadores de eventos a participantes interessados, oferecendo ferramentas poderosas de gestão, análise de métricas em tempo real e uma experiência intuitiva para todos os usuários.
+            </p>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="content-section">
+        <div class="container">
+            <h2 class="section-title">Por que escolher o Senac Conecta?</h2>
+            <p class="section-subtitle">Recursos profissionais para gestão completa de eventos</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">DSH</div>
+                    <h3 class="feature-title">Dashboard Completo</h3>
+                    <p class="feature-description">Acompanhe métricas em tempo real, visualize participantes, receitas e desempenho dos seus eventos em um painel intuitivo.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">GST</div>
+                    <h3 class="feature-title">Gestão Simplificada</h3>
+                    <p class="feature-description">Crie, edite e gerencie eventos de forma rápida e profissional. Controle inscrições, envie notificações e organize materiais.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">REL</div>
+                    <h3 class="feature-title">Relatórios Detalhados</h3>
+                    <p class="feature-description">Gere relatórios personalizados com análises demográficas, engajamento e performance financeira dos seus eventos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="content-section content-white">
+        <div class="container">
+            <h2 class="section-title">Nossa Equipe</h2>
+            <p class="section-subtitle">Projeto Integrador Senac - Turma 2025</p>
+
+            <!-- Leadership -->
+            <div class="leadership-section">
+                <div class="leader-card">
+                    <span class="leader-badge">Liderança Executiva</span>
+                    <div class="leader-avatar">KC</div>
+                    <h3 class="leader-name">Kayke</h3>
+                    <p class="leader-role">CEO</p>
+                </div>
+            </div>
+
+            <!-- Managers -->
+            <div class="department-section">
+                <div class="department-header">
+                    <h3 class="department-title">Gerentes</h3>
+                    <p class="department-subtitle">Liderança das áreas estratégicas do projeto</p>
+                </div>
+                <div class="managers-grid">
+                    <div class="manager-card">
+                        <div class="manager-avatar">RL</div>
+                        <h4 class="manager-name">Raul</h4>
+                        <p class="manager-role">Gerente de Programação</p>
+                    </div>
+                    <div class="manager-card">
+                        <div class="manager-avatar">MN</div>
+                        <h4 class="manager-name">Manuela</h4>
+                        <p class="manager-role">Gerente de Marketing</p>
+                    </div>
+                    <div class="manager-card">
+                        <div class="manager-avatar">LN</div>
+                        <h4 class="manager-name">Luan</h4>
+                        <p class="manager-role">Gerente de Negócios</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programming Team -->
+            <div class="department-section">
+                <div class="department-header">
+                    <h3 class="department-title">Equipe de Programação</h3>
+                    <p class="department-subtitle">Tecnologia & Desenvolvimento</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar">GL</div>
+                        <h4 class="team-name">Gianluca</h4>
+                        <p class="team-role">Desenvolvedor</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">KM</div>
+                        <h4 class="team-name">Kamal</h4>
+                        <p class="team-role">Desenvolvedor</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">PD</div>
+                        <h4 class="team-name">Pedro</h4>
+                        <p class="team-role">Desenvolvedor</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">AL</div>
+                        <h4 class="team-name">Alexandre</h4>
+                        <p class="team-role">Desenvolvedor</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">DV</div>
+                        <h4 class="team-name">Davi</h4>
+                        <p class="team-role">Desenvolvedor</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">JS</div>
+                        <h4 class="team-name">Jasmine</h4>
+                        <p class="team-role">Desenvolvedora</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">FP</div>
+                        <h4 class="team-name">Felipe</h4>
+                        <p class="team-role">Desenvolvedor</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">JV</div>
+                        <h4 class="team-name">João Vitor</h4>
+                        <p class="team-role">Desenvolvedor</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marketing Team -->
+            <div class="department-section">
+                <div class="department-header">
+                    <h3 class="department-title">Equipe de Marketing</h3>
+                    <p class="department-subtitle">Comunicação & Branding</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar">LZ</div>
+                        <h4 class="team-name">Luiz</h4>
+                        <p class="team-role">Marketing</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">JP</div>
+                        <h4 class="team-name">João Pedro</h4>
+                        <p class="team-role">Marketing</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">LC</div>
+                        <h4 class="team-name">Luca</h4>
+                        <p class="team-role">Marketing</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">CS</div>
+                        <h4 class="team-name">Custódio</h4>
+                        <p class="team-role">Marketing</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">MJ</div>
+                        <h4 class="team-name">Maira Júlia</h4>
+                        <p class="team-role">Marketing</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Team -->
+            <div class="department-section">
+                <div class="department-header">
+                    <h3 class="department-title">Equipe de Negócios</h3>
+                    <p class="department-subtitle">Estratégia e Gestão</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="team-avatar">JG</div>
+                        <h4 class="team-name">João Guilherme</h4>
+                        <p class="team-role">Negócios</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">CC</div>
+                        <h4 class="team-name">Cecília</h4>
+                        <p class="team-role">Negócios</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">AR</div>
+                        <h4 class="team-name">Arthur</h4>
+                        <p class="team-role">Negócios</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">AN</div>
+                        <h4 class="team-name">Any</h4>
+                        <p class="team-role">Negócios</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">AL</div>
+                        <h4 class="team-name">Ana Laura</h4>
+                        <p class="team-role">Negócios</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">AC</div>
+                        <h4 class="team-name">Ana Clara</h4>
+                        <p class="team-role">Negócios</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="team-avatar">JB</div>
+                        <h4 class="team-name">João Gabriel</h4>
+                        <p class="team-role">Negócios</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification Modal -->
+    <div class="notification-modal" id="notificationModal" onclick="closeNotifications(event)">
+        <div class="notification-content" onclick="event.stopPropagation()">
+            <div class="notification-header">
+                <h3 class="notification-title">Notificações</h3>
+                <button class="notification-close" onclick="closeNotifications()">&times;</button>
+            </div>
+            <div class="notification-list">
+                <div class="notification-item">
+                    <div class="notification-item-title">🎉 Compra confirmada!</div>
+                    <div class="notification-item-text">Seu ingresso para "Workshop: Desenvolvimento Web" foi confirmado.</div>
+                    <div class="notification-item-time">Há 2 horas</div>
+                </div>
+                <div class="notification-item" style="border-left-color: #F39200;">
+                    <div class="notification-item-title">🚀 Novo evento disponível</div>
+                    <div class="notification-item-text">Confira o novo "Curso de Gastronomia Francesa" disponível para inscrição.</div>
+                    <div class="notification-item-time">Há 5 horas</div>
+                </div>
+                <div class="notification-item" style="border-left-color: #10b981;">
+                    <div class="notification-item-title">📧 Ingresso enviado</div>
+                    <div class="notification-item-text">O ingresso do evento "Marketing Digital 2025" foi enviado para seu e-mail.</div>
+                    <div class="notification-item-time">Ontem</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="/images/design-mode/Senac.png" alt="Senac Logo" class="footer-logo-img">
+                        <span class="footer-logo-text">Senac Conecta 2025</span>
+                    </div>
+                    <p style="color: #9ca3af; font-size: 14px;">Plataforma de gestão e descoberta de eventos profissionais do Senac.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Navegação</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Eventos</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="criar-evento.html">Criar Evento</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Para Organizadores</h4>
+                    <ul class="footer-links">
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="perfil.html">Meu Perfil</a></li>
+                        <li><a href="excel.html">Relatórios</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Contato</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:contato@senac.br">contato@senac.br</a></li>
+                        <li><a href="tel:1135553000">(11) 3555-3000</a></li>
+                        <li>São Paulo - SP</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Senac. Todos os direitos reservados.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/SenacBrasil/">Facebook</a>
+                    <a href="https://www.instagram.com/senacbrasil">Instagram</a>
+                    <a href="https://www.linkedin.com/school/senacbrasil/?originalSubdomain=br">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleNotifications() {
+            const modal = document.getElementById('notificationModal');
+            modal.classList.toggle('active');
+        }
+
+        function closeNotifications(event) {
+            const modal = document.getElementById('notificationModal');
+            if (event && event.target !== modal) return;
+            modal.classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeNotifications();
+            }
+        });
+    </script>
+</body>
+</html>

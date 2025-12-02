@@ -1,0 +1,950 @@
+<html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Senac Conecta 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #005596;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link-active {
+            color: #F39200;
+        }
+
+        .nav-link-dashboard {
+            background: #F39200;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .nav-link-dashboard:hover {
+            background: #d47f00;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+            text-decoration: none;
+            color: #374151;
+        }
+
+        .nav-icon:hover {
+            background: #f3f4f6;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        /* Notification Modal */
+        .notification-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            animation: fadeIn 0.2s;
+        }
+
+        .notification-modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 80px;
+        }
+
+        .notification-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 480px;
+            width: 90%;
+            max-height: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideDown 0.3s;
+        }
+
+        .notification-header {
+            padding: 24px 24px 16px;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .notification-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #f3f4f6;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #374151;
+            transition: background 0.2s;
+        }
+
+        .notification-close:hover {
+            background: #e5e7eb;
+        }
+
+        .notification-list {
+            padding: 16px;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            background: #f9fafb;
+            border-left: 4px solid #005596;
+            transition: background 0.2s;
+        }
+
+        .notification-item:hover {
+            background: #f3f4f6;
+        }
+
+        .notification-item-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .notification-item-text {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .notification-item-time {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            background: #005596;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #003d6b;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-outline:hover {
+            border-color: #F39200;
+            color: #F39200;
+        }
+
+        .btn-orange {
+            background: #F39200;
+        }
+
+        .btn-orange:hover {
+            background: #d47f00;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #005596 0%, #003d6b 100%);
+            padding: 60px 0;
+            color: white;
+        }
+
+        .hero-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .hero-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        /* Stats */
+        .stats {
+            padding: 40px 0;
+            margin-top: -80px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            background: #f0f7ff;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .stat-change {
+            font-size: 14px;
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 0;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 32px;
+        }
+
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        /* Table */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-closed {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        /* Progress Bars */
+        .progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .progress-item-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #005596 0%, #F39200 100%);
+            border-radius: 6px;
+            transition: width 0.3s ease;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .upcoming-event {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .upcoming-event:last-child {
+            border-bottom: none;
+        }
+
+        .upcoming-icon {
+            background: #fef3c7;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .upcoming-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #1a1a1a;
+        }
+
+        .upcoming-content p {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+
+        .upcoming-days {
+            font-size: 12px;
+            color: #F39200;
+            font-weight: 600;
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: transparent;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            border-color: #F39200;
+            color: #F39200;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #F39200;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            text-align: center;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-header {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 28px;
+            }
+
+            .table-responsive {
+                overflow-x: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="https://muvbz.com/wp-content/uploads/2024/08/Senac.png" alt="Senac Logo" class="logo-img">
+                    <span class="logo-text"></span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="login.html" class="nav-link">Login</a>
+                    <a href="comprar.html" class="nav-link">Comprar Ingressos</a>
+                    <a href="criar-evento.html" class="nav-link">Lançar Evento</a>
+                    <a href="sobre.html" class="nav-link">Sobre</a>
+                    <a href="dashboard.html" class="nav-link-dashboard nav-link-active">Dashboard</a>
+                    <button class="nav-icon" onclick="toggleNotifications()" title="Notificações">
+                        <span style="font-size: 20px;">🔔</span>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <a href="perfil.html" class="nav-icon" title="Perfil">
+                        <span style="font-size: 20px;">👤</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Modal -->
+    <div class="notification-modal" id="notificationModal" onclick="closeNotifications(event)">
+        <div class="notification-content" onclick="event.stopPropagation()">
+            <div class="notification-header">
+                <h3 class="notification-title">Notificações</h3>
+                <button class="notification-close" onclick="closeNotifications()">×</button>
+            </div>
+            <div class="notification-list">
+                <div class="notification-item">
+                    <div class="notification-item-title"> Compra confirmada!</div>
+                    <div class="notification-item-text">Seu ingresso para "Workshop: Desenvolvimento Web" foi confirmado.</div>
+                    <div class="notification-item-time">Há 2 horas</div>
+                </div>
+                <div class="notification-item" style="border-left-color: #F39200;">
+                    <div class="notification-item-title"> Novo evento disponível</div>
+                    <div class="notification-item-text">Confira o novo "Curso de Gastronomia Francesa" disponível para inscrição.</div>
+                    <div class="notification-item-time">Há 5 horas</div>
+                </div>
+                <div class="notification-item" style="border-left-color: #10b981;">
+                    <div class="notification-item-title"> Ingresso enviado</div>
+                    <div class="notification-item-text">O ingresso do evento "Marketing Digital 2025" foi enviado para seu e-mail.</div>
+                    <div class="notification-item-time">Ontem</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-header">
+                <div>
+                    <h1 class="hero-title">Dashboard do Organizador</h1>
+                    <p class="hero-subtitle">Visão geral dos seus eventos e performance</p>
+                </div>
+                <a href="criar-evento.html" class="btn btn-orange">Criar Novo Evento</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Eventos Criados</div>
+                            <div class="stat-value">24</div>
+                            <div class="stat-change">+12% vs. mês anterior</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Eventos Ativos</div>
+                            <div class="stat-value">18</div>
+                            <div class="stat-change">+8% vs. mês anterior</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Total de Participantes</div>
+                            <div class="stat-value">1,247</div>
+                            <div class="stat-change">+23% vs. mês anterior</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Receita Total</div>
+                            <div class="stat-value">R$ 45.890</div>
+                            <div class="stat-change">+15% vs. mês anterior</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Events Table -->
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Eventos Recentes</h2>
+                            <a href="perfil.html" class="btn btn-outline">Ver Todos</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Evento</th>
+                                        <th>Status</th>
+                                        <th>Data</th>
+                                        <th>Participantes</th>
+                                        <th>Receita</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Workshop: Desenvolvimento Web Full Stack</strong></td>
+                                        <td><span class="status-badge status-active">Ativo</span></td>
+                                        <td>15 Dez 2025</td>
+                                        <td>45</td>
+                                        <td>Gratuito</td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">Gerenciar</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Curso Intensivo de Gastronomia Francesa</strong></td>
+                                        <td><span class="status-badge status-active">Ativo</span></td>
+                                        <td>20 Dez 2025</td>
+                                        <td>28</td>
+                                        <td>R$ 9.800</td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">Gerenciar</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Palestra: Marketing Digital</strong></td>
+                                        <td><span class="status-badge status-closed">Encerrado</span></td>
+                                        <td>10 Dez 2025</td>
+                                        <td>120</td>
+                                        <td>Gratuito</td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">Gerenciar</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Workshop de Design Thinking</strong></td>
+                                        <td><span class="status-badge status-active">Ativo</span></td>
+                                        <td>22 Dez 2025</td>
+                                        <td>35</td>
+                                        <td>R$ 6.300</td>
+                                        <td><a href="#" class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">Gerenciar</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Performance Chart -->
+                    <div class="card" style="margin-top: 32px;">
+                        <h2 class="card-title" style="margin-bottom: 32px;">Performance dos Eventos</h2>
+                        <div class="progress-list">
+                            <div>
+                                <div class="progress-item-label">
+                                    <span><strong>Tecnologia</strong></span>
+                                    <span>450 participantes</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="progress-item-label">
+                                    <span><strong>Gastronomia</strong></span>
+                                    <span>320 participantes</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 65%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="progress-item-label">
+                                    <span><strong>Marketing</strong></span>
+                                    <span>280 participantes</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 55%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="progress-item-label">
+                                    <span><strong>Design</strong></span>
+                                    <span>197 participantes</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 40%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Upcoming Events -->
+                    <div class="card">
+                        <h2 class="card-title" style="margin-bottom: 20px;">Próximos Eventos</h2>
+                        <div>
+                            <div class="upcoming-event">
+                                <div class="upcoming-content">
+                                    <h4>Curso Avançado de Fotografia Digital</h4>
+                                    <p>10 Jan 2026</p>
+                                    <span class="upcoming-days">Em 18 dias</span>
+                                </div>
+                            </div>
+                            <div class="upcoming-event">
+                                <div class="upcoming-content">
+                                    <h4>Gestão de Negócios e Empreendedorismo</h4>
+                                    <p>25 Dez 2025</p>
+                                    <span class="upcoming-days">Em 2 dias</span>
+                                </div>
+                            </div>
+                            <div class="upcoming-event">
+                                <div class="upcoming-content">
+                                    <h4>Workshop de UX/UI Design</h4>
+                                    <p>28 Dez 2025</p>
+                                    <span class="upcoming-days">Em 5 dias</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="perfil.html" class="btn btn-outline" style="width: 100%; margin-top: 20px; text-align: center;">Ver Todos os Eventos</a>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <h2 class="card-title" style="margin-bottom: 20px;">Ações Rápidas</h2>
+                        <div class="quick-actions">
+                            <a href="criar-evento.html" class="action-btn">
+                                <span>Criar Novo Evento</span>
+                            </a>
+                            <a href="#" class="action-btn">
+                                <span>Ver Participantes</span>
+                            </a>
+                            <a href="excel.html" class="action-btn">
+                                <span>Gerar Relatório</span>
+                            </a>
+                            <a href="categorias.html" class="action-btn">
+                                <span>Gerenciar Categorias</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4 class="footer-title">Sobre o Senac</h4>
+                    <p style="color: #9ca3af; font-size: 14px;">Plataforma de gestão e descoberta de eventos profissionais.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="perfil.html">Meus Eventos</a></li>
+                        <li><a href="criar-evento.html">Criar Evento</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Contato</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:contato@senac.br">contato@senac.br</a></li>
+                        <li><a href="tel:1135553000">(11) 3555-3000</a></li>
+                        <li>São Paulo - SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Senac. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Notification Modal Functions
+        function toggleNotifications() {
+            const modal = document.getElementById('notificationModal');
+            modal.classList.toggle('active');
+        }
+
+        function closeNotifications(event) {
+            const modal = document.getElementById('notificationModal');
+            if (event && event.target !== modal) return;
+            modal.classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeNotifications();
+            }
+        });
+    </script>
+
+
+</body></html>

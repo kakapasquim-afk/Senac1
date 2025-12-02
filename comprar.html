@@ -1,0 +1,1164 @@
+<html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra de Ingressos - Senac Conecta</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            color: #005596;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link-active {
+            color: #F39200;
+        }
+
+        .nav-link-dashboard {
+            background: #F39200;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .nav-link-dashboard:hover {
+            background: #d47f00;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+            text-decoration: none;
+            color: #374151;
+        }
+
+        .nav-icon:hover {
+            background: #f3f4f6;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .notification-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            animation: fadeIn 0.2s;
+        }
+
+        .notification-modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 80px;
+        }
+
+        .notification-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 480px;
+            width: 90%;
+            max-height: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideDown 0.3s;
+        }
+
+        .notification-header {
+            padding: 24px 24px 16px;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .notification-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #f3f4f6;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #374151;
+            transition: background 0.2s;
+        }
+
+        .notification-close:hover {
+            background: #e5e7eb;
+        }
+
+        .notification-list {
+            padding: 16px;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            background: #f9fafb;
+            border-left: 4px solid #005596;
+            transition: background 0.2s;
+        }
+
+        .notification-item:hover {
+            background: #f3f4f6;
+        }
+
+        .notification-item-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .notification-item-text {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .notification-item-time {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .btn-outline {
+            padding: 10px 20px;
+            border: 2px solid #005596;
+            background: transparent;
+            color: #005596;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #005596;
+            color: white;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 32px;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 48px;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: #005596;
+            margin-bottom: 12px;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: #6b7280;
+        }
+
+        /* Events Grid */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+
+        .event-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #005596 0%, #003d6b 100%);
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .event-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #005596;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .event-badge-free {
+            background: #10b981;
+        }
+
+        .event-badge-online {
+            background: #8b5cf6;
+        }
+
+        .event-content {
+            padding: 28px;
+        }
+
+        .event-category {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #374151;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .event-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            min-height: 56px;
+        }
+
+        .event-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .meta-icon {
+            width: 18px;
+            height: 18px;
+            color: #005596;
+        }
+
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .event-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #F39200;
+        }
+
+        .btn-primary {
+            background: #005596;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #003d6b;
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        .modal-header {
+            padding: 32px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #005596;
+            margin-bottom: 8px;
+        }
+
+        .modal-subtitle {
+            font-size: 16px;
+            color: #6b7280;
+        }
+
+        .modal-body {
+            padding: 32px;
+        }
+
+        .purchase-info {
+            background: #f8f9fa;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .quantity-selector {
+            margin-bottom: 32px;
+        }
+
+        .quantity-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .quantity-btn {
+            width: 48px;
+            height: 48px;
+            border: 2px solid #005596;
+            background: white;
+            color: #005596;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover:not(:disabled) {
+            background: #005596;
+            color: white;
+        }
+
+        .quantity-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .quantity-display {
+            font-size: 32px;
+            font-weight: 800;
+            color: #005596;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .total-section {
+            background: linear-gradient(135deg, #005596 0%, #003d6b 100%);
+            padding: 28px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .total-label {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 8px;
+        }
+
+        .total-amount {
+            font-size: 40px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-full {
+            flex: 1;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-cancel {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-cancel:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-confirm {
+            background: #F39200;
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            background: #d97d00;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            text-align: center;
+            padding: 48px 32px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            animation: scaleIn 0.5s;
+        }
+
+        .success-icon svg {
+            width: 48px;
+            height: 48px;
+            color: white;
+        }
+
+        .success-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #10b981;
+            margin-bottom: 16px;
+        }
+
+        .success-message {
+            font-size: 16px;
+            color: #6b7280;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 0 32px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+        }
+
+        .footer-section h3 {
+            color: #F39200;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #d1d5db;
+            font-size: 14px;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-section a:hover {
+            color: #F39200;
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 48px auto 0;
+            padding: 24px 32px 0;
+            border-top: 1px solid #374151;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 16px 20px;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                margin: 20px;
+            }
+
+            .modal-header,
+            .modal-body {
+                padding: 24px;
+            }
+
+            .total-amount {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <img src="https://muvbz.com/wp-content/uploads/2024/08/Senac.png" alt="Senac Logo">
+                <span class="logo-text"></span>
+            </a>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="comprar.html" class="nav-link nav-link-active">Comprar Ingressos</a>
+                <a href="criar-evento.html" class="nav-link">Lançar Evento</a>
+                <a href="sobre.html" class="nav-link">Sobre</a>
+                <a href="dashboard.html" class="nav-link-dashboard">Dashboard</a>
+                <button class="nav-icon" onclick="toggleNotifications()" title="Notificações">
+                    <span style="font-size: 20px;">🔔</span>
+                    <span class="notification-dot"></span>
+                </button>
+                <a href="perfil.html" class="nav-icon" title="Perfil">
+                    <span style="font-size: 20px;">👤</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Notification Modal -->
+    <div class="notification-modal" id="notificationModal" onclick="closeNotifications(event)">
+        <div class="notification-content" onclick="event.stopPropagation()">
+            <div class="notification-header">
+                <h3 class="notification-title">Notificações</h3>
+                <button class="notification-close" onclick="closeNotifications()">×</button>
+            </div>
+            <div class="notification-list">
+                <div class="notification-item">
+                    <div class="notification-item-title">🎉 Compra confirmada!</div>
+                    <div class="notification-item-text">Seu ingresso para "Workshop: Desenvolvimento Web" foi confirmado.</div>
+                    <div class="notification-item-time">Há 2 horas</div>
+                </div>
+                <div class="notification-item" style="border-left-color: #F39200;">
+                    <div class="notification-item-title">🚀 Novo evento disponível</div>
+                    <div class="notification-item-text">Confira o novo "Curso de Gastronomia Francesa" disponível para inscrição.</div>
+                    <div class="notification-item-time">Há 5 horas</div>
+                </div>
+                <div class="notification-item" style="border-left-color: #10b981;">
+                    <div class="notification-item-title">📧 Ingresso enviado</div>
+                    <div class="notification-item-text">O ingresso do evento "Marketing Digital 2025" foi enviado para seu e-mail.</div>
+                    <div class="notification-item-time">Ontem</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <h1 class="page-title">Compra de Ingressos</h1>
+            <p class="page-subtitle">Escolha seu evento e garanta sua vaga</p>
+        </div>
+
+        <div class="events-grid" id="eventsGrid">
+            <!-- Event 1 -->
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="https://cursosbig.com.br/wp-content/uploads/2019/03/Curso-Desenvolvimento-Web-com-HTML-CSS-e-JavaScript.jpg" alt="Workshop Dev Web">
+                    <span class="event-badge">Presencial</span>
+                </div>
+                <div class="event-content">
+                    <div class="event-category">Tecnologia</div>
+                    <h3 class="event-title">Workshop: Desenvolvimento Web Moderno</h3>
+                    <div class="event-meta">
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span><strong>Data:</strong> 15 Jan 2025 - 19:00</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span><strong>Participantes:</strong> 45 inscritos</span>
+                        </div>
+                    </div>
+                    <div class="event-footer">
+                        <span class="event-price">R$ 150,00</span>
+                        <button class="btn-primary" onclick="openPurchaseModal('Workshop: Desenvolvimento Web Moderno', '15 Jan 2025 - 19:00', 'Senac São Paulo', 150)">Ver detalhes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="https://th.bing.com/th/id/R.eabd4c1bc42ace9270eb6928f1acf453?rik=CUQGesDSA2Fp8g&amp;riu=http%3a%2f%2fwww.estrelando.com.br%2fuploads%2f2015%2f09%2f14%2fchefs-do-master-chef-brasil-1442264669.jpg&amp;ehk=apBdjgtQ0Nw5SFm4klBIZiTDBE8rbfN5AKDJsHLMj1M%3d&amp;risl=&amp;pid=ImgRaw&amp;r=0" alt="Curso Culinária">
+                    <span class="event-badge event-badge-free">Gratuito</span>
+                </div>
+                <div class="event-content">
+                    <div class="event-category">Gastronomia</div>
+                    <h3 class="event-title">Técnicas Essenciais de Confeitaria</h3>
+                    <div class="event-meta">
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span><strong>Data:</strong> 18 Jan 2025 - 14:00</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span><strong>Participantes:</strong> 89 inscritos</span>
+                        </div>
+                    </div>
+                    <div class="event-footer">
+                        <span class="event-price">Gratuito</span>
+                        <button class="btn-primary" onclick="openPurchaseModal('Técnicas Essenciais de Confeitaria', '18 Jan 2025 - 14:00', 'Senac São Paulo')">Ver detalhes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 3 -->
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="https://i.ytimg.com/vi/qc8XpNCcafA/maxresdefault.jpg" alt="Palestra Marketing">
+                    <span class="event-badge event-badge-online">Online</span>
+                </div>
+                <div class="event-content">
+                    <div class="event-category">Marketing</div>
+                    <h3 class="event-title">Marketing Digital: Estratégias 2025</h3>
+                    <div class="event-meta">
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span><strong>Data:</strong> 20 Jan 2025 - 10:00</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span><strong>Participantes:</strong> 234 inscritos</span>
+                        </div>
+                    </div>
+                    <div class="event-footer">
+                        <span class="event-price">R$ 89,00</span>
+                        <button class="btn-primary" onclick="openPurchaseModal('Marketing Digital: Estratégias 2025', '20 Jan 2025 - 10:00', 'Online via Zoom', 89)">Ver detalhes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 4 -->
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.ZwGuuHLInB2gvJCFRk5SKAHaE8?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="Workshop Empreendedorismo">
+                    <span class="event-badge">Presencial</span>
+                </div>
+                <div class="event-content">
+                    <div class="event-category">Negócios</div>
+                    <h3 class="event-title">Empreendedorismo na Prática</h3>
+                    <div class="event-meta">
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span><strong>Data:</strong> 22 Jan 2025 - 15:00</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span><strong>Participantes:</strong> 112 inscritos</span>
+                        </div>
+                    </div>
+                    <div class="event-footer">
+                        <span class="event-price">R$ 200,00</span>
+                        <button class="btn-primary" onclick="openPurchaseModal('Empreendedorismo na Prática', '22 Jan 2025 - 15:00', 'Senac São Paulo', 200)">Ver detalhes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 5 -->
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="https://www.makemoney.ng/wp-content/uploads/2022/09/Canva.jpg" alt="Curso Design UX">
+                    <span class="event-badge event-badge-online">Online</span>
+                </div>
+                <div class="event-content">
+                    <div class="event-category">Design</div>
+                    <h3 class="event-title">Fundamentos de UX/UI Design</h3>
+                    <div class="event-meta">
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span><strong>Data:</strong> 25 Jan 2025 - 18:00</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span><strong>Participantes:</strong> 178 inscritos</span>
+                        </div>
+                    </div>
+                    <div class="event-footer">
+                        <span class="event-price">R$ 120,00</span>
+                        <button class="btn-primary" onclick="openPurchaseModal('Fundamentos de UX/UI Design', '25 Jan 2025 - 18:00', 'Online via Teams', 120)">Ver detalhes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event 6 -->
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="https://th.bing.com/th/id/OIP.fpKCNvXCZx3BQtP08IKDtAHaEK?w=290&amp;h=180&amp;c=7&amp;r=0&amp;o=7&amp;dpr=1.3&amp;pid=1.7&amp;rm=3" alt="Workshop Fotografia">
+                    <span class="event-badge">Presencial</span>
+                </div>
+                <div class="event-content">
+                    <div class="event-category">Fotografia</div>
+                    <h3 class="event-title">Fotografia Profissional: Do Básico ao Avançado</h3>
+                    <div class="event-meta">
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span><strong>Data:</strong> 28 Jan 2025 - 09:00</span>
+                        </div>
+                        <div class="meta-item">
+                            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span><strong>Participantes:</strong> 67 inscritos</span>
+                        </div>
+                    </div>
+                    <div class="event-footer">
+                        <span class="event-price">R$ 180,00</span>
+                        <button class="btn-primary" onclick="openPurchaseModal('Fotografia Profissional: Do Básico ao Avançado', '28 Jan 2025 - 09:00', 'Senac São Paulo', 180)">Ver detalhes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Purchase Modal -->
+    <div class="modal-overlay" id="purchaseModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalEventTitle"></h2>
+                <p class="modal-subtitle">Selecione a quantidade de ingressos</p>
+            </div>
+            <div class="modal-body">
+                <div class="purchase-info">
+                    <div class="info-row">
+                        <span class="info-label">Data e Horário</span>
+                        <span class="info-value" id="modalEventDate"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Local</span>
+                        <span class="info-value" id="modalEventLocation"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Valor Unitário</span>
+                        <span class="info-value" id="modalEventPrice"></span>
+                    </div>
+                </div>
+
+                <div class="quantity-selector">
+                    <label class="quantity-label">Quantidade de Ingressos</label>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                        <span class="quantity-display" id="quantityDisplay">1</span>
+                        <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                    </div>
+                </div>
+
+                <div class="total-section">
+                    <div class="total-label">Valor Total</div>
+                    <div class="total-amount" id="totalAmount">R$ 0,00</div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-full btn-cancel" onclick="closePurchaseModal()">Cancelar</button>
+                    <button class="btn-full btn-confirm" onclick="confirmPurchase()">Finalizar Compra</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="success-modal">
+                <div class="success-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h2 class="success-title">Compra Realizada com Sucesso!</h2>
+                <p class="success-message">Seu ingresso será enviado para seu e-mail em alguns instantes. Obrigado pela sua compra!</p>
+                <button class="btn-full btn-confirm" onclick="closeSuccessModal()">Ok, Entendi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Senac Conecta</h3>
+                <p>Conectando pessoas através de experiências educacionais transformadoras.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <a href="index.html">Início</a>
+                <a href="comprar.html">Eventos</a>
+                <a href="sobre.html">Sobre Nós</a>
+                <a href="login.html">Login</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>Email: contato@senac.br</p>
+                <p>Telefone: (11) 3003-4000</p>
+                <p>São Paulo - SP</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Senac Conecta. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentQuantity = 1;
+        let currentPrice = 0;
+
+        function openPurchaseModal(title, date, location, price) {
+            currentPrice = price;
+            currentQuantity = 1;
+            
+            document.getElementById('modalEventTitle').textContent = title;
+            document.getElementById('modalEventDate').textContent = date;
+            document.getElementById('modalEventLocation').textContent = location;
+            document.getElementById('modalEventPrice').textContent = price === 0 ? 'Gratuito' : `R$ ${price.toFixed(2)}`;
+            document.getElementById('quantityDisplay').textContent = currentQuantity;
+            updateTotal();
+            
+            document.getElementById('purchaseModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePurchaseModal() {
+            document.getElementById('purchaseModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function increaseQuantity() {
+            currentQuantity++;
+            document.getElementById('quantityDisplay').textContent = currentQuantity;
+            updateTotal();
+        }
+
+        function decreaseQuantity() {
+            if (currentQuantity > 1) {
+                currentQuantity--;
+                document.getElementById('quantityDisplay').textContent = currentQuantity;
+                updateTotal();
+            }
+        }
+
+        function updateTotal() {
+            const total = currentPrice * currentQuantity;
+            document.getElementById('totalAmount').textContent = 
+                currentPrice === 0 ? 'Gratuito' : `R$ ${total.toFixed(2)}`;
+        }
+
+        function confirmPurchase() {
+            closePurchaseModal();
+            document.getElementById('successModal').classList.add('active');
+            
+            // Auto redirect after 3 seconds
+            setTimeout(() => {
+                closeSuccessModal();
+            }, 3000);
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            window.location.href = 'index.html';
+        }
+
+        function toggleNotifications() {
+            const modal = document.getElementById('notificationModal');
+            modal.classList.toggle('active');
+        }
+
+        function closeNotifications(event) {
+            const modal = document.getElementById('notificationModal');
+            if (event && event.target !== modal) return;
+            modal.classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeNotifications();
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('purchaseModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePurchaseModal();
+            }
+        });
+
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSuccessModal();
+            }
+        });
+
+        document.getElementById('notificationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeNotifications();
+            }
+        });
+    </script>
+
+
+</body></html>

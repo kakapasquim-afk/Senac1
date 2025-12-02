@@ -1,0 +1,1064 @@
+<html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Senac Conecta 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: #005596;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover,
+        .nav-link-active {
+            color: #F39200;
+        }
+
+        .nav-link-dashboard {
+            background: #F39200;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .nav-link-dashboard:hover {
+            background: #d47f00;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+            position: relative;
+            text-decoration: none;
+            color: #374151;
+        }
+
+        .nav-icon:hover {
+            background: #f3f4f6;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        /* Notification Modal */
+        .notification-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            animation: fadeIn 0.2s;
+        }
+
+        .notification-modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 80px;
+        }
+
+        .notification-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 480px;
+            width: 90%;
+            max-height: 600px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideDown 0.3s;
+        }
+
+        .notification-header {
+            padding: 24px 24px 16px;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .notification-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: #f3f4f6;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #374151;
+            transition: background 0.2s;
+        }
+
+        .notification-close:hover {
+            background: #e5e7eb;
+        }
+
+        .notification-list {
+            padding: 16px;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            background: #f9fafb;
+            border-left: 4px solid #005596;
+            transition: background 0.2s;
+        }
+
+        .notification-item:hover {
+            background: #f3f4f6;
+        }
+
+        .notification-item-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .notification-item-text {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .notification-item-time {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            background: #005596;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #003d6b;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-outline:hover {
+            border-color: #F39200;
+            color: #F39200;
+        }
+
+        .btn-orange {
+            background: #F39200;
+        }
+
+        .btn-orange:hover {
+            background: #d47f00;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #005596 0%, #003d6b 100%);
+            padding: 60px 0;
+            color: white;
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+
+        .profile-info {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 800;
+            color: #005596;
+            flex-shrink: 0;
+        }
+
+        .profile-details h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .profile-details p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 16px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 32px;
+        }
+
+        .profile-stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        /* Sales Overview */
+        .sales-overview {
+            padding: 40px 0;
+            margin-top: -80px;
+        }
+
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .sales-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .sales-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .sales-icon {
+            background: #f0f7ff;
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .sales-info p {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+
+        .sales-info h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a1a;
+        }
+
+        /* Events Section */
+        .events-section {
+            padding: 40px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+        }
+
+        .event-image {
+            position: relative;
+            height: 180px;
+            background: #e5e7eb;
+        }
+
+        .event-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .event-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-closed {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .event-content {
+            padding: 24px;
+        }
+
+        .event-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+            min-height: 50px;
+        }
+
+        .event-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .event-info-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .event-info-label {
+            color: #6b7280;
+        }
+
+        .event-info-value {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .event-revenue {
+            font-weight: 800;
+            color: #F39200;
+        }
+
+        .event-views {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 8px;
+            padding-top: 16px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+            flex: 1;
+        }
+
+        .btn-icon {
+            padding: 8px 12px;
+            font-size: 16px;
+        }
+
+        /* Scheduled Events */
+        .scheduled-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 24px;
+        }
+
+        .scheduled-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+        }
+
+        .scheduled-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .scheduled-icon {
+            background: #fef3c7;
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .scheduled-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .scheduled-status {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .scheduled-dates {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .scheduled-date-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        .scheduled-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        /* Sales Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #F39200;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            text-align: center;
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-header {
+                flex-direction: column;
+            }
+
+            .events-grid,
+            .scheduled-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sales-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="https://muvbz.com/wp-content/uploads/2024/08/Senac.png" alt="Senac Logo" class="logo-img">
+                    <span class="logo-text"></span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Início</a>
+                    <a href="login.html" class="nav-link">Login</a>
+                    <a href="comprar.html" class="nav-link">Comprar Ingressos</a>
+                    <a href="criar-evento.html" class="nav-link">Lançar Evento</a>
+                    <a href="sobre.html" class="nav-link">Sobre</a>
+                    <a href="dashboard.html" class="nav-link-dashboard">Dashboard</a>
+                    <button class="nav-icon" onclick="toggleNotifications()" title="Notificações">
+                        <span style="font-size: 20px;">🔔</span>
+                        <span class="notification-dot"></span>
+                    </button>
+                    <a href="perfil.html" class="nav-icon nav-link-active" title="Perfil">
+                        <span style="font-size: 20px;">👤</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Modal -->
+    <div class="notification-modal" id="notificationModal" onclick="closeNotifications(event)">
+        <div class="notification-content" onclick="event.stopPropagation()">
+            <div class="notification-header">
+                <h3 class="notification-title">Notificações</h3>
+                <button class="notification-close" onclick="closeNotifications()">×</button>
+            </div>
+            <div class="notification-list">
+                <div class="notification-item">
+                    <div class="notification-item-title"> Compra confirmada!</div>
+                    <div class="notification-item-text">Seu ingresso para "Workshop: Desenvolvimento Web" foi confirmado.</div>
+                    <div class="notification-item-time">Há 2 horas</div>
+                </div>
+                <div class="notification-item" style="border-left-color: #F39200;">
+                    <div class="notification-item-title"> Novo evento disponível</div>
+                    <div class="notification-item-text">Confira o novo "Curso de Gastronomia Francesa" disponível para inscrição.</div>
+                    <div class="notification-item-time">Há 5 horas</div>
+                </div>
+                <div class="notification-item" style="border-left-color: #10b981;">
+                    <div class="notification-item-title"> Ingresso enviado</div>
+                    <div class="notification-item-text">O ingresso do evento "Marketing Digital 2025" foi enviado para seu e-mail.</div>
+                    <div class="notification-item-time">Ontem</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-info">
+                    <div class="profile-avatar">OS</div>
+                    <div class="profile-details">
+                        <h1>Painel do Organizador</h1>
+                        <p>Organizador Senac • Membro desde 2024</p>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span></span>
+                                <span>24 eventos criados</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span></span>
+                                <span>1.247 participantes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="criar-evento.html" class="btn btn-orange">Criar Novo Evento</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sales Overview -->
+    <section class="sales-overview">
+        <div class="container">
+            <div class="card">
+                <h2 class="card-title">Visão Geral de Vendas</h2>
+                <div class="sales-grid">
+                    <div class="sales-item">
+                        <div class="sales-info">
+                            <p>Receita Total</p>
+                            <h3>R$ 45.890</h3>
+                        </div>
+                    </div>
+                    <div class="sales-item">
+                        <div class="sales-info">
+                            <p>Total de Vendas</p>
+                            <h3>247</h3>
+                        </div>
+                    </div>
+                    <div class="sales-item">
+                        <div class="sales-info">
+                            <p>Ticket Médio</p>
+                            <h3>R$ 185,79</h3>
+                        </div>
+                    </div>
+                    <div class="sales-item">
+                        <div class="sales-info">
+                            <p>Eventos Pagos</p>
+                            <h3>12</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Created Events -->
+    <section class="events-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Meus Eventos Criados</h2>
+                <button class="btn btn-outline">Ver Todos</button>
+            </div>
+
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.lVl6NJcfxZZATh9HFpuWVAHaEo?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="Workshop">
+                        <span class="event-badge badge-active">Ativo</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Workshop: Desenvolvimento Web Full Stack</h3>
+                        <div class="event-info">
+                            <div class="event-info-row">
+                                <span class="event-info-label">Data:</span>
+                                <span class="event-info-value">15 Dez 2025</span>
+                            </div>
+                            <div class="event-info-row">
+                                <span class="event-info-label">Participantes:</span>
+                                <span class="event-info-value">45/50</span>
+                            </div>
+                            <div class="event-info-row">
+                                <span class="event-info-label">Receita:</span>
+                                <span class="event-revenue">Gratuito</span>
+                            </div>
+                        </div>
+                        <div class="event-views">
+                            <span></span>
+                            <span>234 visualizações</span>
+                        </div>
+                        <div class="event-actions">
+                            <a href="#" class="btn btn-sm">Gerenciar</a>
+                            <button class="btn btn-outline btn-icon" title="Duplicar">Duplicar</button>
+                            <button class="btn btn-outline btn-icon" title="Editar">Editar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.oSTCmjgm5ur6W99R2IQWnAHaDs?rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="Curso">
+                        <span class="event-badge badge-active">Ativo</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Curso Intensivo de Gastronomia Francesa</h3>
+                        <div class="event-info">
+                            <div class="event-info-row">
+                                <span class="event-info-label">Data:</span>
+                                <span class="event-info-value">20 Dez 2025</span>
+                            </div>
+                            <div class="event-info-row">
+                                <span class="event-info-label">Participantes:</span>
+                                <span class="event-info-value">28/30</span>
+                            </div>
+                            <div class="event-info-row">
+                                <span class="event-info-label">Receita:</span>
+                                <span class="event-revenue">R$ 9.800</span>
+                            </div>
+                        </div>
+                        <div class="event-views">
+                            <span></span>
+                            <span>189 visualizações</span>
+                        </div>
+                        <div class="event-actions">
+                            <a href="#" class="btn btn-sm">Gerenciar</a>
+                            <button class="btn btn-outline btn-icon" title="Duplicar">Duplicar</button>
+                            <button class="btn btn-outline btn-icon" title="Editar">Editar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-image">
+                        <img src="https://i.ytimg.com/vi/cptnmf4S1vk/maxresdefault.jpg" alt="Palestra">
+                        <span class="event-badge badge-closed">Encerrado</span>
+                    </div>
+                    <div class="event-content">
+                        <h3 class="event-title">Palestra: Marketing Digital para Pequenos Negócios</h3>
+                        <div class="event-info">
+                            <div class="event-info-row">
+                                <span class="event-info-label">Data:</span>
+                                <span class="event-info-value">10 Dez 2025</span>
+                            </div>
+                            <div class="event-info-row">
+                                <span class="event-info-label">Participantes:</span>
+                                <span class="event-info-value">120/120</span>
+                            </div>
+                            <div class="event-info-row">
+                                <span class="event-info-label">Receita:</span>
+                                <span class="event-revenue">Gratuito</span>
+                            </div>
+                        </div>
+                        <div class="event-views">
+                            <span></span>
+                            <span>456 visualizações</span>
+                        </div>
+                        <div class="event-actions">
+                            <a href="#" class="btn btn-sm">Gerenciar</a>
+                            <button class="btn btn-outline btn-icon" title="Duplicar">Duplicar</button>
+                            <button class="btn btn-outline btn-icon" title="Editar">Editar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scheduled for Launch -->
+    <section class="events-section">
+        <div class="container">
+            <h2 class="section-title" style="margin-bottom: 32px;">Eventos Agendados para Lançamento</h2>
+            <div class="scheduled-grid">
+                <div class="scheduled-card">
+                    <div class="scheduled-header">
+                        <div>
+                            <h3 class="scheduled-title">Curso Avançado de Fotografia Digital</h3>
+                            <p class="scheduled-status">Agendado</p>
+                        </div>
+                    </div>
+                    <div class="scheduled-dates">
+                        <div class="scheduled-date-row">
+                            <span style="color: #6b7280;">Lançamento:</span>
+                            <span style="font-weight: 600;">10 Jan 2026</span>
+                        </div>
+                        <div class="scheduled-date-row">
+                            <span style="color: #6b7280;">Data do Evento:</span>
+                            <span style="font-weight: 600;">15 Jan 2026</span>
+                        </div>
+                    </div>
+                    <div class="scheduled-actions">
+                        <button class="btn btn-outline" style="flex: 1;"> Editar Lançamento</button>
+                        <button class="btn btn-outline" style="color: #dc2626; border-color: #dc2626;"> Cancelar</button>
+                    </div>
+                </div>
+
+                <div class="scheduled-card">
+                    <div class="scheduled-header">
+                        <div>
+                            <h3 class="scheduled-title">Gestão de Negócios e Empreendedorismo</h3>
+                            <p class="scheduled-status">Agendado</p>
+                        </div>
+                    </div>
+                    <div class="scheduled-dates">
+                        <div class="scheduled-date-row">
+                            <span style="color: #6b7280;">Lançamento:</span>
+                            <span style="font-weight: 600;">25 Dez 2025</span>
+                        </div>
+                        <div class="scheduled-date-row">
+                            <span style="color: #6b7280;">Data do Evento:</span>
+                            <span style="font-weight: 600;">05 Jan 2026</span>
+                        </div>
+                    </div>
+                    <div class="scheduled-actions">
+                        <button class="btn btn-outline" style="flex: 1;"> Editar Lançamento</button>
+                        <button class="btn btn-outline" style="color: #dc2626; border-color: #dc2626;"> Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sales by Event -->
+    <section class="events-section">
+        <div class="container">
+            <div class="card">
+                <h2 class="card-title">Relatório Rápido por Evento</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Evento</th>
+                            <th>Vendas</th>
+                            <th>Receita</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Workshop: Desenvolvimento Web Full Stack</strong></td>
+                            <td>45 / 50</td>
+                            <td style="font-weight: 800; color: #F39200;">Gratuito</td>
+                            <td><span class="event-badge badge-active">Ativo</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Curso Intensivo de Gastronomia Francesa</strong></td>
+                            <td>28 / 30</td>
+                            <td style="font-weight: 800; color: #F39200;">R$ 9.800</td>
+                            <td><span class="event-badge badge-active">Ativo</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Palestra: Marketing Digital</strong></td>
+                            <td>120 / 120</td>
+                            <td style="font-weight: 800; color: #F39200;">Gratuito</td>
+                            <td><span class="event-badge badge-closed">Encerrado</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4 class="footer-title">Sobre o Senac</h4>
+                    <p style="color: #9ca3af; font-size: 14px;">Plataforma de gestão e descoberta de eventos profissionais.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="perfil.html">Meu Perfil</a></li>
+                        <li><a href="criar-evento.html">Criar Evento</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contato</h4>
+                    <ul class="footer-links">
+                        <li> contato@senac.br</li>
+                        <li> (11) 3555-3000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Senac. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleNotifications() {
+            const modal = document.getElementById('notificationModal');
+            modal.classList.toggle('active');
+        }
+
+        function closeNotifications(event) {
+            const modal = document.getElementById('notificationModal');
+            if (event && event.target !== modal) return;
+            modal.classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeNotifications();
+            }
+        });
+    </script>
+
+
+</body></html>
